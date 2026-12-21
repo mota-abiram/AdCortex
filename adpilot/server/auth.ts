@@ -69,6 +69,9 @@ if (isProduction && !process.env.SESSION_SECRET) {
 }
 const SESSION_SECRET = process.env.SESSION_SECRET || "adpilot-local-dev-only-secret";
 const BOOTSTRAP_EMAIL = (process.env.AUTH_BOOTSTRAP_EMAIL || "admin@adpilot.local").trim().toLowerCase();
+if (isProduction && !process.env.AUTH_BOOTSTRAP_PASSWORD) {
+  throw new Error("[Auth] AUTH_BOOTSTRAP_PASSWORD environment variable must be set in production");
+}
 const BOOTSTRAP_PASSWORD = process.env.AUTH_BOOTSTRAP_PASSWORD || "change-me-123";
 const BOOTSTRAP_NAME = process.env.AUTH_BOOTSTRAP_NAME || "Administrator";
 
